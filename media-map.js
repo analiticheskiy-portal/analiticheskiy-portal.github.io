@@ -123,5 +123,6 @@ mapDialog.querySelector('[data-map-close]').onclick=()=>mapDialog.close();
 mapDialog.addEventListener('close',()=>{if(mapMarker){mapMarker.replaceWith(mapPanel);mapMarker=null;}mapPanel.classList.remove('zoomed-map');mapPanel.style.removeProperty('width');mapOpen.focus({preventScroll:true});});
 mapDialog.addEventListener('click',e=>{const z=e.target.closest('[data-map-zoom]');if(z){mapWidth=Math.max(520,Math.min(1400,mapWidth+(z.dataset.mapZoom==='in'?140:-140)));mapPanel.style.width=mapWidth+'px';}else if(e.target.closest('.tile'))mapDialog.close();});
 
+const noLegend=document.createElement('style');noLegend.textContent='.app .mapGrid .legend{display:none!important}';root.append(noLegend);
 window.addEventListener("hashchange",()=>{if(location.hash==="#publications")root.getElementById("rows").scrollIntoView();});
 })();
